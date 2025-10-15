@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iris Classification</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+
+    <style>
+        body {
+            background-image: url("{{ url_for('static', filename='background.png') }}");
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            color: #333;
+        }
+        </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Iris Flower Classification</h1>
+        </header>
+        <form action="/predict" method="post">
+            <div class="input-group">
+                <label for="sepal_length">Sepal Length:</label>
+                <input type="text" id="sepal_length" name="sepal_length" required>
+            </div>
+            <div class="input-group">
+                <label for="sepal_width">Sepal Width:</label>
+                <input type="text" id="sepal_width" name="sepal_width" required>
+            </div>
+            <div class="input-group">
+                <label for="petal_length">Petal Length:</label>
+                <input type="text" id="petal_length" name="petal_length" required>
+            </div>
+            <div class="input-group">
+                <label for="petal_width">Petal Width:</label>
+                <input type="text" id="petal_width" name="petal_width" required>
+            </div>
+            <button type="submit" class="btn">Predict</button>
+        </form>
+
+        <div class="result">
+            {% if prediction_text %}
+                <p>{{ prediction_text }}</p>
+                <img src="{{ url_for('static', filename=flower_image) }}" class="flower-image" alt="Predicted Flower Image">
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>
